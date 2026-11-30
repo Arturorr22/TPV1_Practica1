@@ -1,14 +1,15 @@
 #include "balloon.h"
-#include "game.h"
-#include "texture.h"
-#include "error.h"
+
 #include <format>
 
+#include "texture.h"
+#include "error.h"
+
 // Implementación del constructor de la clase Balloon
-Balloon::Balloon(Game* game, const Rectangle& rect, Texture* texture, 
+Balloon::Balloon(PlayState* playState, const Rectangle& rect, Texture* texture, 
     const Vector2D<>& speed, const int color, const bool exploded,
     const int animationFrame) 
-    : MobileObject(game, rect, texture, speed)
+    : MobileObject(playState, rect, texture, speed)
     , color(color)
     , exploded(exploded)
     , animationFrame(animationFrame)
@@ -63,9 +64,12 @@ void Balloon::loadObject(std::istream& savedGameFile, const int lineNumber) {
     // Leemos los datos propios del globo
     int colorIndex, explodedFlag, animationFrame;
 
-    if (!(savedGameFile >> colorIndex >> explodedFlag >> animationFrame) || MobileObject::getSpeed().getX() != 0
-        || MobileObject::getSpeed().getY() >= 0 || colorIndex < 0 || colorIndex > COLORS || (explodedFlag != 0 && explodedFlag != 1) 
-        || animationFrame < 0 || animationFrame >= EXPLOSION_FRAMES) {
+    if (!(savedGameFile >> colorIndex >> explodedFlag >> animationFrame) ||
+        MobileObject::getSpeed().getX() != ZERO_SPEED ||
+        MobileObject::getSpeed().getY() >= ZERO_SPEED ||
+        colorIndex < FIRST_COLOR_INDEX || colorIndex > MAX_COLOR_INDEX ||
+        (explodedFlag != 0 && explodedFlag != 1) ||
+        animationFrame < FIRST_ANIMATION_FRAME || animationFrame >= EXPLOSION_FRAMES) {
         throw FileFormatError("saved.txt", lineNumber, "Formato inválido del globo.");
     }
 

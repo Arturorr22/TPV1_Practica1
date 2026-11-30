@@ -1,19 +1,14 @@
 #ifndef MOBILEOBJECT_H
 #define MOBILEOBJECT_H
 
-#include "sceneobject.h"
+#include "sceneObject.h"
 #include "vector2D.h"
 
 class MobileObject : public SceneObject {
-    private:
-
-        // Velocidad del objeto móvil
-        Vector2D<> speed;
-
     public:
 
         // Constructor de la clase MobileObject
-        MobileObject(Game* game, const Rectangle& rect, Texture* texture, 
+        MobileObject(PlayState* playState, const Rectangle& rect, Texture* texture, 
             const Vector2D<>& speed);
 
         // Sobreescritura del método update heredado de la clase GameObject
@@ -32,6 +27,11 @@ class MobileObject : public SceneObject {
 
         // Modificador de la velocidad
         void setSpeed(const Vector2D<>& newSpeed);
+
+    private:
+
+        // Velocidad del objeto móvil
+        Vector2D<> speed;
 };
 
 #endif

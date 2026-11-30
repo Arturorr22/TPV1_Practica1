@@ -26,6 +26,11 @@ tryLoadTexture(SDL_Renderer* renderer, const char* filename)
 	return texture;
 }
 
+Texture::Texture(SDL_Renderer* renderer, const char* filename, int rows, int columns)
+	: Texture(renderer, tryLoadTexture(renderer, filename), rows, columns)
+{
+}
+
 Texture::Texture(SDL_Renderer* renderer, SDL_Texture* texture, int rows, int columns)
 	: renderer(renderer)
 	, texture(texture)
@@ -37,11 +42,6 @@ Texture::Texture(SDL_Renderer* renderer, SDL_Texture* texture, int rows, int col
 
 	frameWidth = float(width) / ncolumns;
 	frameHeight = float(height) / nrows;
-}
-
-Texture::Texture(SDL_Renderer* renderer, const char* filename, int rows, int columns)
-	: Texture(renderer, tryLoadTexture(renderer, filename), rows, columns)
-{
 }
 
 Texture::~Texture()

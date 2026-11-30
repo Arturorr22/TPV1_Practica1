@@ -1,27 +1,19 @@
 #ifndef BALLOON_H
 #define BALLOON_H
 
-#include "mobileobject.h"
+#include "mobileObject.h"
 
 class Balloon : public MobileObject {
-    private:
-
-        // Color del globo que se corresponde con el índice de
-        // la fila en la textura 
-        int color;
-
-        // Variables para controlar la animación de explosión del globo
-        bool exploded;
-        int animationFrame;
-
-        // Número de frames de la animación de explosión del globo
-        static constexpr int EXPLOSION_FRAMES = 6;
-        static constexpr int COLORS = 6;
-
     public:
 
+        static constexpr int NUM_COLORS = 7;
+        static constexpr int FIRST_COLOR_INDEX = 0;
+        static constexpr int MAX_COLOR_INDEX = NUM_COLORS - 1;
+        static constexpr int FIRST_ANIMATION_FRAME = 0;
+        static constexpr float ZERO_SPEED = 0.0f;
+
         // Constructor de la clase Balloon
-        Balloon(Game* game, const Rectangle& rect, Texture* texture, 
+        Balloon(PlayState* playState, const Rectangle& rect, Texture* texture, 
             const Vector2D<>& speed, const int color, const bool exploded, 
             const int animationFrame);
 
@@ -40,6 +32,18 @@ class Balloon : public MobileObject {
         // Método loadObject para cargar un globo en base a los datos guardados
         void loadObject(std::istream& savedGameFile, const int lineNumber) override;
 
+    private:
+
+        // Número de frames de la animación de explosión del globo
+        static constexpr int EXPLOSION_FRAMES = 6;
+
+        // Color del globo que se corresponde con el índice de
+        // la fila en la textura
+        int color;
+
+        // Variables para controlar la animación de explosión del globo
+        bool exploded;
+        int animationFrame;
 };
 
 #endif

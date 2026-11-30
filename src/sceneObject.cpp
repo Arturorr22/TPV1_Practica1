@@ -1,11 +1,14 @@
-#include "sceneobject.h"
+#include "sceneObject.h"
+
 #include <format>
+
+#include "gameStates/playState.h"
 #include "game.h"
 #include "error.h"
 
 // Implementación del constructor de la clase SceneObject
-SceneObject::SceneObject(Game* game, const Rectangle& rect, Texture* texture) 
-    : GameObject(game)
+SceneObject::SceneObject(PlayState* playState, const Rectangle& rect, Texture* texture) 
+    : GameObject(playState)
     , rect(rect)
     , texture(texture) 
 {}
@@ -50,4 +53,9 @@ void SceneObject::moveRect(const Vector2D<>& v) {
 
 Texture* SceneObject::getTexture() const {
     return texture;
+}
+
+// Implementación del método getState()
+PlayState* SceneObject::getState() const {
+    return static_cast<PlayState*>(this->gameState);
 }

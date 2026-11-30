@@ -33,12 +33,6 @@ public:
 	// Tipo de los escalares que usa el vector (cualquiera que sea)
 	using scalar_t = decltype(std::declval<Point2D<>>().getX());
 
-private:
-	Point2D<> corner;
-	scalar_t width;
-	scalar_t height;
-
-public:
 	/// Crea un rectángulo a partir de su esquina superior izquierda y sus dimensiones
 	Rectangle(Point2D<> topleft, scalar_t width, scalar_t height);
 	/// Crea un rectángulo degenerado en el origen
@@ -71,6 +65,11 @@ public:
 #ifdef WITH_SDL
 	SDL_FRect to_sdl() const;
 #endif
+
+private:
+	Point2D<> corner;
+	scalar_t width;
+	scalar_t height;
 };
 
 inline Rectangle::scalar_t

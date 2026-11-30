@@ -1,12 +1,12 @@
 #include "arrow.h"
 #include "texture.h"
-#include "game.h"
+#include "gameStates/playState.h"
 #include "error.h"
 
 // Implementación del constructor de la clase Arrow
-Arrow::Arrow(Game* game, const Rectangle& rect, Texture* texture, const Vector2D<>& speed
+Arrow::Arrow(PlayState* playState, const Rectangle& rect, Texture* texture, const Vector2D<>& speed
 	, const int balloons)
-	: MobileObject(game, rect, texture, speed)
+	: MobileObject(playState, rect, texture, speed)
 	, balloons(balloons)
 {}
 
@@ -17,20 +17,15 @@ void Arrow::render() const {
 	}
 }
 
-// Implementación del método getTipRect de la clase Arrow
-Rectangle Arrow::getArrowHeadRect() const {
-	return Rectangle({SceneObject::getRect().getTopLeftCorner().getX() + SceneObject::getRect().getWidth() * TIP_X_FACTOR,
-		SceneObject::getRect().getTopLeftCorner().getY() + SceneObject::getRect().getHeight() * TIP_Y_FACTOR },
-		SceneObject::getRect().getWidth() * TIP_WIDTH_FACTOR,
-		SceneObject::getRect().getHeight() * TIP_HEIGHT_FACTOR);
-}
-
 // Implementación del método update de la clase Arrow
 bool Arrow::update(const float delta) {
 
-	if (GameObject::getGame()->checkCollision(getArrowHeadRect())) {
-		GameObject::getGame()->increasePoints(balloons);
-		++balloons;
+	if (PlayState* state = SceneObject::getState()) {
+
+		if (state->checkCollision(getArrowHeadRect())) {
+			state->increasePoints(balloons);
+			++balloons;
+		}
 	}
 
 	return MobileObject::update(delta);
@@ -71,4 +66,12 @@ void Arrow::loadObject(std::istream& savedGameFile, const int lineNumber) {
 
 	// Modificamos los valores restantes de la flecha
     this->balloons = balloons;
-} 
+}
+
+// Implementación del método getTipRect de la clase Arrow
+Rectangle Arrow::getArrowHeadRect() const {
+	return Rectangle({SceneObject::getRect().getTopLeftCorner().getX() + SceneObject::getRect().getWidth() * TIP_X_FACTOR,
+		SceneObject::getRect().getTopLeftCorner().getY() + SceneObject::getRect().getHeight() * TIP_Y_FACTOR },
+		SceneObject::getRect().getWidth() * TIP_WIDTH_FACTOR,
+		SceneObject::getRect().getHeight() * TIP_HEIGHT_FACTOR);
+}

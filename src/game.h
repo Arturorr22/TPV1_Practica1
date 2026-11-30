@@ -1,14 +1,131 @@
 #ifndef GAME_H
 #define GAME_H
 
+#include "gameStateMachine.h"
+
 #include <SDL3/SDL.h>
 #include <array>
+
+class Texture;
+class PlayState;
+
+// Clase Game que hereda privadamente de GameStateMachine
+class Game : private GameStateMachine {
+
+	// Atributos públicos de Game
+	public:
+
+		// Struct para el color de fondo del juego
+        struct Color {
+            int r;
+            int g;
+            int b;
+        };
+
+		enum TextureName {
+			BALLOON = 0,
+			ARROW,
+			BOW,
+			DIGITS,
+			BUTTERFLY,
+			MENU_BACKGROUND,
+			NEW_GAME_BUTTON,
+			LOAD_GAME_BUTTON,
+			QUIT_GAME_BUTTON,
+			CONTINUE_GAME_BUTTON,
+			SAVE_GAME_BUTTON,
+			RETURN_TO_MENU_BUTTON,
+			LEVEL,
+			POINTS,
+			NUM_TEXTURES
+		};
+
+		// Número de actualizaciones por segundo
+		static constexpr int FRAME_RATE = 30;
+		// Periodo entre actualizaciones en milisegundos
+		static constexpr int FRAME_PERIOD = 1000 / FRAME_RATE;
+
+		// Tamaño real de la ventana
+		static constexpr int WINDOW_WIDTH = 800;
+		static constexpr int WINDOW_HEIGHT = 600;
+
+		// Constructor y destructor de Game
+		Game();
+		~Game();
+
+		// Hacemos visibles los métodos de GameStateMachine que manejan la pila
+		using GameStateMachine::pushState;
+		using GameStateMachine::replaceState;
+		using GameStateMachine::popState;
+
+		// Ejecuta el bucle principal del juego
+		void run();
+
+		// Método público para establecer el color de fondo desde otros estados
+		void setBackgroundColor(const Color newBackgroundColor);
+
+		// Método para nueva partida
+		void newGame();
+
+		// Método para salir del juego
+		void quitGame();
+
+		// Método para terminar una partida
+		void endGame(const int level, const int points);
+
+		// Método para pausar el juego
+		void pauseGame(PlayState* playState);
+
+		// Método para continuar después de pausar
+		void continueGame();
+
+		// Método para guardar y cargar partida
+		void saveGame(PlayState* playState);
+		void loadGame();
+
+		// Método para volver al menú principal
+		void returnToMenu();
+
+	// Atributos privados de Game
+	private:
+
+		// Rutas y título
+		static constexpr const char* WINDOW_TITLE = "Bow & Arrow 1.0";
+		static constexpr const char* IMAGE_ROOT = "../assets/images/";
+
+		// Obtiene una textura por su nombre
+		Texture* getTexture(TextureName name) const;
+
+		// Liberación de recursos
+		void freeResources();
+
+		// Método render de Game (Sobreescritura)
+		void render() const override;
+
+		// Ventana, renderer y texturas
+		SDL_Window* window = nullptr;
+		SDL_Renderer* renderer = nullptr;
+		std::array<Texture*, NUM_TEXTURES> textures;
+
+		// Estado de la partida
+		bool exit;
+		Color backgroundColor;
+
+};
+
+inline Texture*
+Game::getTexture(TextureName name) const
+{
+	return textures[name];
+}
+
+/*
+
 #include <fstream>
 #include <list>
 #include <random>
 #include <string>
 
-class Texture;
 class Rectangle;
 class Bow;
 class SceneObject;
@@ -16,33 +133,6 @@ class InfoBar;
 
 class Game {
 public:
-
-	// Número de actualizaciones por segundo
-	static constexpr int FRAME_RATE = 30;
-	// Periodo entre actualizaciones en milisegundos
-	static constexpr int FRAME_PERIOD = 1000 / FRAME_RATE;
-
-	// Tamaño real de la ventana
-	static constexpr int WINDOW_WIDTH = 800;
-	static constexpr int WINDOW_HEIGHT = 600;
-
-	enum TextureName {
-		BALLOON = 0,
-		ARROW,
-		BOW,
-		DIGITS,
-		BUTTERFLY,
-		NUM_TEXTURES
-	};
-
-	Game();
-	~Game();
-
-	// Obtiene una textura por su nombre
-	Texture* getTexture(TextureName name) const;
-
-	// Ejecuta el bucle principal del juego
-	void run();
 
 	// Crea una flecha. Es público para que Bow pueda llamarlo
 	void createArrow(const Rectangle& bowRect);
@@ -65,9 +155,21 @@ private:
 	};
 
 	// Rutas y título
-	static constexpr const char* WINDOW_TITLE = "Bow & Arrow 1.0";
-	static constexpr const char* IMAGE_ROOT = "../assets/images/";
 	static constexpr const char* LEVEL_ROOT = "../assets/levels/";
+	static constexpr int LEVEL_NUMBER_OFFSET = 1;
+	static constexpr int INITIAL_PLAYER_POINTS = 0;
+	static constexpr int BALLOON_BONUS_DIVISOR = 2;
+	static constexpr int FIRST_LEVEL_LINE = 0;
+	static constexpr int FIRST_SAVED_OBJECT_LINE = 4;
+	static constexpr int NO_MAX_VALUE = 0;
+
+	static constexpr int SINGLE_FRAME_COUNT = 1;
+	static constexpr int BALLOON_TEXTURE_ROWS = 7;
+	static constexpr int BALLOON_TEXTURE_COLUMNS = 6;
+	static constexpr int BOW_TEXTURE_COLUMNS = 2;
+	static constexpr int DIGITS_TEXTURE_COLUMNS = 10;
+	static constexpr int BUTTERFLY_TEXTURE_ROWS = 4;
+	static constexpr int BUTTERFLY_TEXTURE_COLUMNS = 10;
 
 	// Valores por defecto usados al cargar niveles
 	static constexpr Color DEFAULT_BACKGROUND = {135, 135, 10};
@@ -96,7 +198,6 @@ private:
 	static constexpr float BOW_WIDTH_DIV = 8.0f;
 
 	// Globos
-	static constexpr int NUM_BALLOON_COLORS = 7;
 	static constexpr float MIN_GENERATOR_BALSPEED = 0.75;
 	static constexpr float MAX_GENERATOR_BALSPEED = 1.25;
 	static constexpr float BALLOON_MIN_X_DIV = 3.0f;
@@ -130,10 +231,6 @@ private:
 	int savedPoints;
 	int savedButterflies;
 
-	// Recursos y objetos de la escena
-	SDL_Window* window = nullptr;
-	SDL_Renderer* renderer = nullptr;
-	std::array<Texture*, NUM_TEXTURES> textures;
 	Bow* bow = nullptr;
 	std::list<SceneObject*> sceneObjects;
 	SceneObject* lastArrow = nullptr;
@@ -146,6 +243,8 @@ private:
 
 	// Método usado para la carga de niveles
 	std::ifstream getLevelFile(const std::string& FileName);
+	static float readValue(std::ifstream& file, const std::string& name, int line,
+		int minValue, int maxValue = NO_MAX_VALUE);
 
 	// Liberación de recursos
 	void clearSceneObjects();
@@ -171,11 +270,6 @@ private:
 	void saveGame();
 	void loadSavedGame();
 };
-
-inline Texture*
-Game::getTexture(TextureName name) const
-{
-	return textures[name];
-}
+*/
 
 #endif // GAME_H

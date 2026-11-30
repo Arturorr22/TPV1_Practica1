@@ -73,11 +73,21 @@ add_executable(ProyectoSDL
 	src/balloon.cpp
 	src/bow.cpp
 	src/arrow.cpp
-	src/infobar.cpp
-	src/gameobject.cpp
-	src/sceneobject.cpp
-	src/mobileobject.cpp
+	src/infoBar.cpp
+	src/gameObject.cpp
+	src/sceneObject.cpp
+	src/mobileObject.cpp
 	src/butterfly.cpp
+	src/gameStates/gameState.cpp
+	src/gameStateMachine.cpp
+	# src/fileDialog.cpp
+	src/gameStates/playState.cpp
+	src/gameStates/mainMenuState.cpp
+	src/gameStates/pauseState.cpp
+	src/gameStates/endState.cpp
+	src/buttonsAndEvents/label.cpp
+	src/buttonsAndEvents/eventHandler.cpp
+	src/buttonsAndEvents/button.cpp
 )
 
 # En Windows copia las DLL de SDL junto al .exe después de compilar

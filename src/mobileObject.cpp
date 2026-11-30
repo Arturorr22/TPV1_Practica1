@@ -1,12 +1,14 @@
-#include "mobileobject.h"
-#include "game.h"
+#include "mobileObject.h"
+
 #include <format>
+
+#include "game.h"
 #include "error.h"
 
 // Implementación del constructor de la clase MobileObject
-MobileObject::MobileObject(Game* game, const Rectangle& rect, Texture* texture, 
+MobileObject::MobileObject(PlayState* playState, const Rectangle& rect, Texture* texture, 
     const Vector2D<>& speed) 
-    : SceneObject(game, rect, texture)
+    : SceneObject(playState, rect, texture)
     , speed(speed)
 {}
 

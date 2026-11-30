@@ -9,8 +9,6 @@
 template<std::floating_point T = float>
 class Vector2D
 {
-	T x, y;
-
 public:
 	Vector2D(T x, T y) : x(x), y(y) { }
 	Vector2D() : Vector2D(0, 0) { }
@@ -47,6 +45,9 @@ public:
 	friend std::ostream& operator<<(std::ostream& out, const Vector2D& v) {
 		return out << '{' << v.x << ", " << v.y << '}';
 	}
+
+private:
+	T x, y;
 };
 
 // Definimos el alias Point2D

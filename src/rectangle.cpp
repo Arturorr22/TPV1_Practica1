@@ -75,12 +75,6 @@ Rectangle::getIntersection(const Rectangle& other) const
 	return {{x0, y0}, max(0.f, x1 - x0), max(0.f, y1 - y0)};
 }
 
-void
-Rectangle::move(Vector2D<> v)
-{
-	corner += v;
-}
-
 Rectangle
 Rectangle::moved(Vector2D<> v) const
 {
@@ -91,6 +85,12 @@ Rectangle
 Rectangle::scaled(scalar_t sx, scalar_t sy) const
 {
 	return {corner + Vector2D<>{.5f * (1 - sx) * width, .5f * (1 - sy) * height}, sx * width, sy * height};
+}
+
+void
+Rectangle::move(Vector2D<> v)
+{
+	corner += v;
 }
 
 //

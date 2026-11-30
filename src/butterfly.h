@@ -4,66 +4,77 @@
 #include <numbers>
 #include <random>
 
-#include "mobileobject.h"
+#include "mobileObject.h"
 
 // Mariposa que vuela por la ventana de forma aleatoria. Al ser alcanzada por una
 // flecha muere y su cadáver cae hasta salir por el borde inferior
 class Butterfly : public MobileObject {
-private:
+	
+	// Atributos privados de Butterfly
+	private:
 
-	// Tiempo (en milisegundos) entre dos cambios aleatorios de dirección
-	static constexpr float DIRECTION_CHANGE_TIME = 5000.0f;
+		static constexpr float MIN_DIRECTION_CHANGE_TIME = 0.0f;
 
-	// Módulo de la velocidad de vuelo y velocidad de caída del cadáver (píxeles/ms)
-	static constexpr float FLIGHT_SPEED = 0.08f;
-	static constexpr float FALL_SPEED = 0.15f;
+	public:
 
-	// Una vuelta completa en radianes
-	static constexpr float TWO_PI = 2.0f * std::numbers::pi_v<float>;
+		static constexpr float INITIAL_DIRECTION_CHANGE_TIME = MIN_DIRECTION_CHANGE_TIME;
+		static constexpr int INITIAL_ANIMATION_FRAME = 0;
 
-	// Número de frames de la animación de vuelo (columnas de butterfly.png)
-	static constexpr int FLIGHT_FRAMES = 10;
+		// Constructor de la clase Butterfly. La dirección inicial es aleatoria
+		Butterfly(PlayState* playState, const Rectangle& rect, Texture* texture,
+			const Vector2D<>& speed, const float timeSinceDirectionChange,
+			const int animationFrame, const bool dead, std::mt19937_64& generator);
 
-	// Tiempo (en milisegundos) transcurrido desde el último cambio de dirección
-	float timeSinceDirectionChange;
+		// Método hit de la clase Butterfly: la mariposa viva muere al recibir el impacto
+		bool hit(const Rectangle& obj) override;
 
-	// Frame actual de la animación de vuelo
-	int animationFrame;
+		// Método render de la clase Butterfly
+		void render() const override;
 
-	// Indica si la mariposa ha sido alcanzada por una flecha
-	bool dead;
+		// Método update de la clase Butterfly
+		bool update(const float delta) override;
 
-	std::mt19937_64& generator;
+		// Sobreescritura del método saveObject heredado de la clase SceneObject
+		void saveObject(std::ostream& savedFile) const override;
 
-	// Elige una dirección aleatoria manteniendo el módulo de la velocidad
-	void randomizeDirection();
+		// Método loadObject para cargar una mariposa en base a los datos guardados
+		void loadObject(std::istream& savedGameFile, const int lineNumber) override;
 
-	// Invierte la componente de la velocidad que empuja a la mariposa fuera de
-	// la ventana, de modo que se aleje del borde
-	void bounceOffBorders();
+	private:
 
-public:
+		// Tiempo (en milisegundos) entre dos cambios aleatorios de dirección
+		static constexpr float DIRECTION_CHANGE_TIME = 5000.0f;
 
-	// Constructor de la clase Butterfly. La dirección inicial es aleatoria
-	Butterfly(Game* game, const Rectangle& rect, Texture* texture, 
-		const Vector2D<>& speed, const float timeSinceDirectionChange, 
-		const int animationFrame, const bool dead, std::mt19937_64& generator);
+		// Módulo de la velocidad de vuelo y velocidad de caída del cadáver (píxeles/ms)
+		static constexpr float FLIGHT_SPEED = 0.08f;
+		static constexpr float FALL_SPEED = 0.15f;
 
-	// Método hit de la clase Butterfly: la mariposa viva muere al recibir el impacto
-	bool hit(const Rectangle& obj) override;
+		// Una vuelta completa en radianes
+		static constexpr float TWO_PI = 2.0f * std::numbers::pi_v<float>;
+		static constexpr float MIN_DIRECTION_ANGLE = 0.0f;
+		static constexpr float ZERO_SPEED = 0.0f;
 
-	// Método render de la clase Butterfly
-	void render() const override;
+		// Número de frames de la animación de vuelo (columnas de butterfly.png)
+		static constexpr int FLIGHT_FRAMES = 10;
+		static constexpr int FLIGHT_ROW = 0;
 
-	// Método update de la clase Butterfly
-	bool update(const float delta) override;
+		// Elige una dirección aleatoria manteniendo el módulo de la velocidad
+		void randomizeDirection();
 
-	// Sobreescritura del método saveObject heredado de la clase SceneObject
-	void saveObject(std::ostream& savedFile) const override;
+		// Invierte la componente de la velocidad que empuja a la mariposa fuera de
+		// la ventana, de modo que se aleje del borde
+		void bounceOffBorders();
 
-	// Método loadObject para cargar una mariposa en base a los datos guardados
-	void loadObject(std::istream& savedGameFile, const int lineNumber) override;
+		// Tiempo (en milisegundos) transcurrido desde el último cambio de dirección
+		float timeSinceDirectionChange;
 
+		// Frame actual de la animación de vuelo
+		int animationFrame;
+
+		// Indica si la mariposa ha sido alcanzada por una flecha
+		bool dead;
+
+		std::mt19937_64& generator;
 };
 
 #endif // BUTTERFLY_H

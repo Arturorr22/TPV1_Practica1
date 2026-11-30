@@ -14,18 +14,15 @@
 
 using namespace std;
 
-namespace {
+// Título del cuadro de mensaje de los errores irrecuperables
+constexpr const char* ERROR_TITLE = "Error";
 
-	// Título del cuadro de mensaje de los errores irrecuperables
-	constexpr const char* ERROR_TITLE = "Error";
-
-	// Informa al jugador de un error irrecuperable, con un cuadro de mensaje y por
-	// la salida de error. SDL permite mostrar el cuadro aunque SDL_Init no se haya
-	// ejecutado, así que sirve también para los errores de inicialización
-	void reportError(const char* message) {
-		cerr << message << "\n";
-		SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, ERROR_TITLE, message, nullptr);
-	}
+// Informa al jugador de un error irrecuperable, con un cuadro de mensaje y por
+// la salida de error. SDL permite mostrar el cuadro aunque SDL_Init no se haya
+// ejecutado, así que sirve también para los errores de inicialización
+void reportError(const char* message) {
+	cerr << message << "\n";
+	SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, ERROR_TITLE, message, nullptr);
 }
 
 int main()

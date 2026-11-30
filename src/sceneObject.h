@@ -1,25 +1,14 @@
 #ifndef SCENEOBJECT_H
 #define SCENEOBJECT_H
 
-#include "gameobject.h"
+#include "gameObject.h"
 #include "rectangle.h"
 
 class Texture;
-class Game;
+class PlayState;
 
 class SceneObject : public GameObject {
-    private:
-
-        // Dimensiones y posición del objeto en escena representados por un rectángulo
-        Rectangle rect;
-
-        // Textura del objeto de la escena
-        Texture* texture;
-
     public:
-
-        // Constructor de la clase
-        SceneObject(Game* game, const Rectangle& rect, Texture* texture);
 
         // Método que comprueba si se da la colisión entre dos objetos de la escena
         virtual bool hit(const Rectangle& obj);
@@ -33,12 +22,26 @@ class SceneObject : public GameObject {
         
     protected:
 
+        // Constructor de la clase
+        SceneObject(PlayState* playState, const Rectangle& rect, Texture* texture);
+
         // Getter y move del rectángulo
         const Rectangle& getRect() const;
         void moveRect(const Vector2D<>& v);
 
         // Getter de texture
         Texture* getTexture() const;
+
+        // Método para verificar si el estado recibido es un estado de juego
+        PlayState* getState() const;
+
+    private:
+
+        // Dimensiones y posición del objeto en escena representados por un rectángulo
+        Rectangle rect;
+
+        // Textura del objeto de la escena
+        Texture* texture;
 };
 
 #endif

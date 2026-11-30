@@ -1,11 +1,11 @@
-#include "infobar.h"
+#include "infoBar.h"
 #include "game.h"
 #include "texture.h"
 
 // Implementación del método constructor de la clase InfoBar
-InfoBar::InfoBar(Game* game, Texture* arrowTexture, Texture* digitsTexture, const int arrows, 
+InfoBar::InfoBar(GameState* gameState, Texture* arrowTexture, Texture* digitsTexture, const int arrows, 
     const int playerPoints) 
-    : GameObject(game)
+    : GameObject(gameState)
     , arrowTexture(arrowTexture)
     , digitsTexture(digitsTexture)
     , arrows(arrows)
@@ -18,29 +18,33 @@ void InfoBar::render() const {
         
         // Creamos un rectángulo arrowsRect que se usará para representar todas las flechas
         // de la InfoBar
-        Rectangle arrowsRect({0, 0}, Game::WINDOW_WIDTH / SIZE_DIVISOR, Game::WINDOW_HEIGHT / SIZE_DIVISOR);
+        Rectangle arrowsRect({0, 0},
+            Game::WINDOW_WIDTH / SIZE_DIVISOR, Game::WINDOW_HEIGHT / SIZE_DIVISOR);
         for (int i = 0; i < arrows; ++i) {
             arrowTexture->render(arrowsRect.to_sdl());
-            arrowsRect.move(Vector2D((float)(Game::WINDOW_WIDTH / SIZE_DIVISOR), 0.0f));
+            arrowsRect.move(Vector2D((float)(Game::WINDOW_WIDTH / SIZE_DIVISOR),
+                0.0f));
         }
 
         // Creamos un rectángulo digitsRect que se usará para representar la puntuación
         // del jugador
-        Rectangle digitsRect({Game::WINDOW_WIDTH - Game::WINDOW_WIDTH / SIZE_DIVISOR, 0}, 
+        Rectangle digitsRect({Game::WINDOW_WIDTH - Game::WINDOW_WIDTH / SIZE_DIVISOR,
+            0.0f},
             Game::WINDOW_WIDTH / SIZE_DIVISOR, Game::WINDOW_HEIGHT / SIZE_DIVISOR);
 
         // En base a la textura de los dígitos y los puntos del jugador, representamos
         // la puntuación
-        if (playerPoints == 0) {
-            digitsTexture->renderFrame(digitsRect.to_sdl(), DIGIT_ROW, 0);
+        if (playerPoints == NO_POINTS) {
+            digitsTexture->renderFrame(digitsRect.to_sdl(), DIGIT_ROW, ZERO_DIGIT);
         }
         else {
             int aux = playerPoints;
-            while (aux != 0) {
-                int digit = aux % 10;
+            while (aux != NO_POINTS) {
+                int digit = aux % DECIMAL_BASE;
                 digitsTexture->renderFrame(digitsRect.to_sdl(), DIGIT_ROW, digit);
-                digitsRect.move(Vector2D(-(float)(Game::WINDOW_WIDTH / SIZE_DIVISOR), 0.0f));
-                aux /= 10;
+                digitsRect.move(Vector2D(-(float)(Game::WINDOW_WIDTH / SIZE_DIVISOR),
+                    0.0f));
+                aux /= DECIMAL_BASE;
             }
         }
     }

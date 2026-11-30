@@ -15,23 +15,14 @@
  */
 class Texture
 {
-	SDL_Renderer* renderer = nullptr;
-	SDL_Texture* texture = nullptr;
-	int width;
-	int height;
-	int nrows;
-	int ncolumns;
-	float frameWidth;
-	float frameHeight;
-
 public:
 	Texture(SDL_Renderer* renderer, const char* filename, int rows = 1, int columns = 1);
 	Texture(SDL_Renderer* renderer, SDL_Texture* texture, int rows = 1, int columns = 1);
+	Texture(const Texture&) = delete;
+	Texture(Texture&&);
 	~Texture();
 
-	Texture(const Texture&) = delete;
 	Texture& operator=(const Texture&) = delete;
-	Texture(Texture&&);
 	Texture& operator=(Texture&&);
 
 	/// Width of a frame in pixels
@@ -71,6 +62,16 @@ public:
 
 	/// Render the whole picture to the given rectangle with modified color
 	void render(const SDL_FRect& target, SDL_Color color) const;
+
+private:
+	SDL_Renderer* renderer = nullptr;
+	SDL_Texture* texture = nullptr;
+	int width;
+	int height;
+	int nrows;
+	int ncolumns;
+	float frameWidth;
+	float frameHeight;
 };
 
 inline int

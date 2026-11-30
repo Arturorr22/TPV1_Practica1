@@ -1,12 +1,14 @@
 #include "bow.h"
+
 #include "game.h"
 #include "texture.h"
 #include "error.h"
+#include "gameStates/playState.h"
 
 // Implementación del constructor de la clase Bow
-Bow::Bow(Game* game, const Rectangle& rect, Texture* texture, 
+Bow::Bow(PlayState* playState, const Rectangle& rect, Texture* texture, 
     const int numArrows, const bool loaded) 
-    : SceneObject(game, rect, texture)
+    : SceneObject(playState, rect, texture)
     , numArrows(numArrows)
     , loaded(loaded)
     , bowDir(dir::none)
@@ -27,10 +29,12 @@ void Bow::handleEvent(const SDL_Event& event) {
         }
 
         // Comprobamos si el jugador quiere cargar o disparar el arco
-        if (event.key.key == SDLK_LEFT && numArrows > 0) loaded = true;
+        if (event.key.key == SDLK_LEFT && numArrows > NO_ARROWS) loaded = true;
         else if (event.key.key == SDLK_RIGHT && loaded) {
             --numArrows;
-            GameObject::getGame()->createArrow(SceneObject::getRect());
+            if (PlayState* state = SceneObject::getState()) {
+                state->createArrow(SceneObject::getRect());
+            }
             loaded = false;
         }
     }
@@ -53,10 +57,10 @@ bool Bow::update(const float delta) {
     // Si no se saldría, movemos el arco
     if (bowDir == dir::down && 
         SceneObject::getRect().getTopLeftCorner().getY() + SceneObject::getRect().getHeight() + BOW_SPEED * delta <= Game::WINDOW_HEIGHT) {
-        SceneObject::moveRect(Vector2D(0.0f, BOW_SPEED * delta));
+        SceneObject::moveRect(Vector2D(NO_HORIZONTAL_SPEED, BOW_SPEED * delta));
     }
     else if (bowDir == dir::up && SceneObject::getRect().getTopLeftCorner().getY() - BOW_SPEED * delta > 0) {
-        SceneObject::moveRect(Vector2D(0.0f, -BOW_SPEED * delta));
+        SceneObject::moveRect(Vector2D(NO_HORIZONTAL_SPEED, -BOW_SPEED * delta));
     }
     
     return true;
@@ -95,7 +99,7 @@ void Bow::loadObject(std::istream& savedGameFile, const int lineNumber) {
     int arrowCount, loadedFlag;
 
     // Comprobamos que la lectura de los datos sea correcta y que estos sean válidos 
-    if (!(savedGameFile >> arrowCount >> loadedFlag)|| arrowCount < 0 
+    if (!(savedGameFile >> arrowCount >> loadedFlag)|| arrowCount < NO_ARROWS
         || (loadedFlag != 0 && loadedFlag != 1)) {
         throw FileFormatError("saved.txt", lineNumber, "Formato inválido del arco.");
     }

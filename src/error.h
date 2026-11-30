@@ -32,17 +32,17 @@ public:
 // Error al leer un archivo de datos del juego. El mensaje incluye el nombre del
 // archivo, la línea del error y su descripción.
 class FileFormatError : public GameError {
+public:
+
+	FileFormatError(const std::string& fileName, int lineNumber, const std::string& message)
+		: GameError(buildMessage(fileName, lineNumber, message)) {
+	}
+
 private:
 	// Compone el mensaje que se almacena en GameError.
 	static std::string buildMessage(const std::string& fileName, int lineNumber,
 		const std::string& message) {
 		return "Error de formato en " + fileName + " (linea " + std::to_string(lineNumber)
 			+ "): " + message;
-	}
-
-public:
-
-	FileFormatError(const std::string& fileName, int lineNumber, const std::string& message)
-		: GameError(buildMessage(fileName, lineNumber, message)) {
 	}
 };
