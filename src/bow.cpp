@@ -78,6 +78,11 @@ int Bow::getArrows() const {
     return numArrows;
 }
 
+// Implementación del método increaseArrows de la clase Bow
+void Bow::increaseArrows() {
+    numArrows += 3;
+}
+
 // Implementación de la sobreesctritura del método saveObject
 void Bow::saveObject(std::ostream& savedFile) const {
 

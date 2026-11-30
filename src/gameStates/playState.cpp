@@ -10,16 +10,20 @@
 #include "../butterfly.h"
 #include "../arrow.h"
 #include "../balloon.h"
+#include "../reward.h"
 
 // Implementación del constructor de PlayState 
 PlayState::PlayState(Game* game, Texture* bowTexture, Texture* arrowsTexture,
-	Texture* digitsTexture, Texture* butterfliesTexture, Texture* balloonsTexture) 
+	Texture* digitsTexture, Texture* butterfliesTexture, Texture* balloonsTexture, 
+	Texture* rewardsTexture) 
 	: GameState(game)
 	, bowTexture(bowTexture)
 	, arrowsTexture(arrowsTexture)
 	, digitsTexture(digitsTexture)
 	, butterfliesTexture(butterfliesTexture)
 	, balloonsTexture(balloonsTexture)
+	, rewardsTexture(rewardsTexture)
+	, mustLoadNextLevel(false)
 {
 	// Leemos el nivel 1 y lo inicializamos
 	levelToLoad = 1;
@@ -223,6 +227,32 @@ PlayState::decreasePoints() {
 	}
 	
 }
+
+// Implementación del método createReward de PlayState
+void
+PlayState::createReward(const Rectangle& rect) {
+	if (std::uniform_int_distribution<int>(0, 2)(generator) == 1) {
+		Rectangle rewardRect({rect.getTopLeftCorner().getX() + rect.getWidth() / 4, 
+			rect.getTopLeftCorner().getY() + rect.getHeight()}, rewardsTexture->getFrameWidth(), 
+			rewardsTexture->getFrameHeight());
+		addObject(new Reward(this, rewardRect, rewardsTexture, 
+			std::uniform_int_distribution<int>(0, 2)(generator)));
+	}
+}
+
+// Implementación del método increaseArrows de PlayState
+void 
+PlayState::increaseArrows() {
+	bow->increaseArrows();
+	refreshInfoBar();
+}
+
+// Implementación del método setLoadNextLevelPending
+void
+PlayState::setLoadNextLevelPending() {
+	mustLoadNextLevel = true;
+}
+
 /*
 
 // ---------------------------------------------------------------------------
@@ -398,7 +428,10 @@ PlayState::update(const float delta) {
 	}
 
 	// Si el jugador supera la meta, cargamos el siguiente nivel
-	if (goal != DEFAULT_GOAL && playerPoints >= goal) loadNextLevel();
+	if ((goal != DEFAULT_GOAL && playerPoints >= goal) || mustLoadNextLevel) {
+		mustLoadNextLevel = false;
+		loadNextLevel();
+	} 
 }
 
 // Implementación del método handleEvent de la clase PlayState
@@ -570,6 +603,7 @@ PlayState::loadSavedGame() {
 		else if (c == 'f') obj = new Butterfly(this, Rectangle(), butterfliesTexture,
 			Vector2D(), Butterfly::INITIAL_DIRECTION_CHANGE_TIME,
 			Butterfly::INITIAL_ANIMATION_FRAME, false, generator);
+		else if (c == 'R') obj = new Reward(this, Rectangle(), rewardsTexture, 0);
 		else throw FileFormatError("saved.txt", lineNumber, "Incoherencia en formato.");
 		obj->loadObject(savedFile, lineNumber);
 		addObject(obj);

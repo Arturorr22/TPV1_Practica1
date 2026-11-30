@@ -88,6 +88,7 @@ add_executable(ProyectoSDL
 	src/buttonsAndEvents/label.cpp
 	src/buttonsAndEvents/eventHandler.cpp
 	src/buttonsAndEvents/button.cpp
+	src/reward.cpp
 )
 
 # En Windows copia las DLL de SDL junto al .exe después de compilar

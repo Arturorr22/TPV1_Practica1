@@ -23,7 +23,8 @@ class PlayState: public GameState {
 
         // Constructor y destructor
         PlayState(Game* game, Texture* bowTexture, Texture* arrowsTexture, 
-            Texture* digitsTexture, Texture* butterfliesTexture, Texture* balloonsTexture);
+            Texture* digitsTexture, Texture* butterfliesTexture, Texture* balloonsTexture,
+            Texture* rewardsTexture);
 
         // Sobreescritura del método update
         void update(const float delta) override;
@@ -46,6 +47,15 @@ class PlayState: public GameState {
         // Guardan y cargan partidas
         void saveGame();
         void loadSavedGame();
+
+        // Método que indica que debe cargarse el siguiente nivel
+        void setLoadNextLevelPending();
+
+        // Método que crea una recompensa
+        void createReward(const Rectangle& rect);
+
+        // Método para aumentar el número de flechas del arco
+        void increaseArrows();
 
     // Atributos privados de PlayState
     private:
@@ -171,6 +181,10 @@ class PlayState: public GameState {
         Texture* digitsTexture;
         Texture* butterfliesTexture;
         Texture* balloonsTexture;
+        Texture* rewardsTexture;
+
+        // Variable para cargar un nivel despues de una recompensa
+        bool mustLoadNextLevel;
 };
 
 #endif

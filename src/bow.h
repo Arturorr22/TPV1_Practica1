@@ -32,6 +32,9 @@ class Bow : public SceneObject, public EventHandler {
         // Método del arco que devuelve el número de flechas que este tiene
         int getArrows() const;
 
+        // Método que aumenta el número de flechas
+        void increaseArrows();
+
         // Sobreescritura del método saveObject heredado de SceneObject
         void saveObject(std::ostream& savedFile) const override;
 

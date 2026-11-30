@@ -4,6 +4,7 @@
 
 #include "texture.h"
 #include "error.h"
+#include "gameStates/playState.h"
 
 // Implementación del constructor de la clase Balloon
 Balloon::Balloon(PlayState* playState, const Rectangle& rect, Texture* texture, 
@@ -38,6 +39,9 @@ bool Balloon::update(const float delta) {
     }
     else {
         ++animationFrame;
+        if (animationFrame == EXPLOSION_FRAMES) {
+            getState()->createReward(SceneObject::getRect());
+        }
         return animationFrame != EXPLOSION_FRAMES;
     }
 }

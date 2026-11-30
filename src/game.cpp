@@ -21,7 +21,7 @@ struct TextureSpec {
 Game::Game()
 	: exit(false)
 {
-	constexpr std::array<TextureSpec, 14> textureList {
+	constexpr std::array<TextureSpec, 15> textureList {
 		TextureSpec{"balloons.png", 7, 6},
 		{"arrow.png", 1, 1},
 		{"bow.png", 1, 2},
@@ -36,6 +36,7 @@ Game::Game()
 		{"volverAlMenu.png", 1, 1},
 		{"nivel.png", 1, 1},
 		{"puntuacion.png", 1, 1},
+		{"rewards.png", 10, 8}
 	};
 
 	// Carga SDL y crea la ventana con su renderizador
@@ -152,7 +153,7 @@ Game::newGame() {
 
 	// Reemplazamos el estado actual por uno de juego
 	GameStateMachine::replaceState(new PlayState(this, textures[BOW], textures[ARROW],
-		textures[DIGITS], textures[BUTTERFLY], textures[BALLOON]));
+		textures[DIGITS], textures[BUTTERFLY], textures[BALLOON], textures[REWARDS]));
 }
 
 // Implementación del método quitGame de Game
@@ -196,7 +197,7 @@ Game::loadGame() {
 		GameStateMachine::popState();
 	}
 	PlayState* playState = new PlayState(this, textures[BOW], textures[ARROW],
-		textures[DIGITS], textures[BUTTERFLY], textures[BALLOON]);
+		textures[DIGITS], textures[BUTTERFLY], textures[BALLOON], textures[REWARDS]);
 	GameStateMachine::pushState(playState);
 	playState->loadSavedGame();
 }

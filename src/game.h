@@ -37,6 +37,7 @@ class Game : private GameStateMachine {
 			RETURN_TO_MENU_BUTTON,
 			LEVEL,
 			POINTS,
+			REWARDS,
 			NUM_TEXTURES
 		};
 
