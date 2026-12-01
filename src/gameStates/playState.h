@@ -45,8 +45,8 @@ class PlayState: public GameState {
         void decreasePoints();
 
         // Guardan y cargan partidas
-        void saveGame();
-        void loadSavedGame();
+        void saveGame(const std::string &fileName);
+        void loadSavedGame(const std::string& fileName);
 
         // Método que indica que debe cargarse el siguiente nivel
         void setLoadNextLevelPending();

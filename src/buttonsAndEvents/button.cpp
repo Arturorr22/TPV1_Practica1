@@ -39,9 +39,12 @@ void Button::handleEvent(const SDL_Event& event) {
 
     // Si el evento recibido se corresponde con un clic del mouse, comprobamos si el mouse está sobre el botón
     else if (event.type == SDL_EVENT_MOUSE_BUTTON_DOWN && isMouseOver) {
-        while (!callbacks.empty()) {
-            callbacks.front()();
-            callbacks.pop();
+
+        std::queue<Callback> callbacksToExecute(callbacks);
+
+        while (!callbacksToExecute.empty()) {
+            callbacksToExecute.front()();
+            callbacksToExecute.pop();
         }
     }
 }

@@ -3,6 +3,7 @@
 #include "../texture.h"
 #include "../buttonsAndEvents/button.h"
 #include "../game.h"
+#include "../fileDialog.h"
 
 // Implementación del constructor de MainMenuState
 MainMenuState::MainMenuState(Game* game, Texture* backgroundTexture, Texture* newGameButtonTexture, 
@@ -30,13 +31,23 @@ MainMenuState::MainMenuState(Game* game, Texture* backgroundTexture, Texture* ne
     addObject(newGameButton);
     addEventListener(newGameButton);
     
+    // Creamos el fileDialog tanto para cargar
+    std::string basePath = SDL_GetBasePath();
+    FileDialog* fileDialog = new FileDialog(this, basePath + "savedGames/");
+    fileDialog->addFilter("Partidas guardadas", "txt");
+    addObject(fileDialog);
+
     // Creamos el botón de cargar partida, con su callback, y lo añadimos al estado
     Rectangle loadGameButtonRect({Game::WINDOW_WIDTH / Game::WINDOW_CENTER_DIVISOR -
         (float)(loadGameButtonTexture->getFrameWidth() / Game::WINDOW_CENTER_DIVISOR),
         Game::WINDOW_HEIGHT * LOAD_GAME_BUTTON_Y_FACTOR}, loadGameButtonTexture->getFrameWidth(),
         loadGameButtonTexture->getFrameHeight());
     Button* loadGameButton = new Button(this, loadGameButtonRect, loadGameButtonTexture);
-    loadGameButton->connect([game]() { game->loadGame(); });
+    loadGameButton->connect([fileDialog, game]() {
+        fileDialog->openFile([game](const std::string& fileName) {
+            game->loadGame(fileName);
+        });
+    });
     addObject(loadGameButton);
     addEventListener(loadGameButton);
 

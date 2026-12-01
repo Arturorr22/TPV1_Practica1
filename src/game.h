@@ -5,6 +5,7 @@
 
 #include <SDL3/SDL.h>
 #include <array>
+#include <string>
 
 class Texture;
 class PlayState;
@@ -84,8 +85,8 @@ class Game : private GameStateMachine {
 		void continueGame();
 
 		// Método para guardar y cargar partida
-		void saveGame(PlayState* playState);
-		void loadGame();
+		void saveGame(PlayState* playState, const std::string& fileName);
+		void loadGame(const std::string& fileName);
 
 		// Método para volver al menú principal
 		void returnToMenu();

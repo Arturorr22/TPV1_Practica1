@@ -4,6 +4,7 @@
 #include "../game.h"
 #include "../texture.h"
 #include "../buttonsAndEvents/button.h"
+#include "../fileDialog.h"
 
 // Implementación del constructor de PauseState
 PauseState::PauseState(Game* game, Texture* continueGameButtonTexture,
@@ -28,13 +29,23 @@ PauseState::PauseState(Game* game, Texture* continueGameButtonTexture,
     addObject(continueGameButton);
     addEventListener(continueGameButton);
 
+    // Creamos el fileDialog tanto para guardar como para cargar
+    std::string basePath = SDL_GetBasePath();
+    FileDialog* fileDialog = new FileDialog(this, basePath + "savedGames/");
+    fileDialog->addFilter("Partidas guardadas", "txt");
+    addObject(fileDialog);
+
     // Creamos el botón de guardar partida, con su callback, y lo añadimos al estado
     Rectangle saveGameButtonRect({Game::WINDOW_WIDTH / Game::WINDOW_CENTER_DIVISOR -
         (float)(saveGameButtonTexture->getFrameWidth() / Game::WINDOW_CENTER_DIVISOR),
         Game::WINDOW_HEIGHT * SAVE_BUTTON_Y_FACTOR}, saveGameButtonTexture->getFrameWidth(),
         saveGameButtonTexture->getFrameHeight());
     Button* saveGameButton = new Button(this, saveGameButtonRect, saveGameButtonTexture);
-    saveGameButton->connect([game, playState]() { game->saveGame(playState); });
+    saveGameButton->connect([fileDialog, game, playState]() {
+        fileDialog->saveFile([game, playState](const std::string& fileName) {
+            game->saveGame(playState, fileName);
+        }); 
+    });
     addObject(saveGameButton);
     addEventListener(saveGameButton);
 
@@ -44,7 +55,11 @@ PauseState::PauseState(Game* game, Texture* continueGameButtonTexture,
         Game::WINDOW_HEIGHT * LOAD_BUTTON_Y_FACTOR}, loadGameButtonTexture->getFrameWidth(),
         loadGameButtonTexture->getFrameHeight());
     Button* loadGameButton = new Button(this, loadGameButtonRect, loadGameButtonTexture);
-    loadGameButton->connect([game]() { game->loadGame(); });
+    loadGameButton->connect([fileDialog, game] {
+        fileDialog->openFile([game](const std::string& fileName) {
+            game->loadGame(fileName);
+        });
+    });
     addObject(loadGameButton);
     addEventListener(loadGameButton);
 

@@ -548,10 +548,14 @@ PlayState::loadNextLevel()
 
 // Implementación del método saveGame de la clase PlayState
 void
-PlayState::saveGame() {
+PlayState::saveGame(const std::string& fileName) {
 
 	// Creamos el archivo de guardado
-	std::ofstream savedFile("saved.txt");
+	std::ofstream savedFile(fileName + ".txt");
+
+	if (!savedFile.is_open()) {
+		throw GameError("No se pudo abrir el archivo: " + fileName);
+	}
 
 	// Guardamos el nivel, los puntos del jugador y las mariposas
 	savedFile << (levelToLoad - LEVEL_NUMBER_OFFSET) << " " << playerPoints << " " <<
@@ -567,9 +571,9 @@ PlayState::saveGame() {
 
 // Implementación del método loadSavedGame de la clase PlayState
 void
-PlayState::loadSavedGame() {
+PlayState::loadSavedGame(const std::string& fileName) {
 
-	std::ifstream savedFile("saved.txt");
+	std::ifstream savedFile(fileName);
 	if (!savedFile.is_open()) throw FileNotFoundError("saved.txt");
 
 	if (!(savedFile >> levelToLoad) || levelToLoad < MIN_SAVED_LEVEL) {

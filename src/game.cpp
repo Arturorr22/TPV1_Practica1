@@ -159,21 +159,21 @@ Game::continueGame() {
 
 // Implementación del método saveGame de Game
 void 
-Game::saveGame(PlayState* playState) {
-	playState->saveGame();
+Game::saveGame(PlayState* playState, const std::string& fileName) {
+	playState->saveGame(fileName);
 }
 
 // Método que carga una partida guardada
 // Implementación de loadGame de Game
 void 
-Game::loadGame() {
+Game::loadGame(const std::string& fileName) {
 	while (!GameStateMachine::empty()) {
 		GameStateMachine::popState();
 	}
 	PlayState* playState = new PlayState(this, textures[BOW], textures[ARROW],
 		textures[DIGITS], textures[BUTTERFLY], textures[BALLOON], textures[REWARDS]);
 	GameStateMachine::pushState(playState);
-	playState->loadSavedGame();
+	playState->loadSavedGame(fileName);
 }
 
 // Implementación del método returnToMenu
