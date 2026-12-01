@@ -53,6 +53,10 @@ class Bow : public SceneObject, public EventHandler {
 
         // Velocidad de movimiento vertical del arco
         static constexpr float BOW_SPEED = 0.4f;
+        static constexpr int ARROWS_PER_REWARD = 3;
+        static constexpr float MIN_VERTICAL_POSITION = 0.0f;
+        static constexpr int NOT_LOADED_FLAG = 0;
+        static constexpr int LOADED_FLAG = 1;
 
         // Frames de la textura del arco
         static constexpr int BOW_ROW = 0;

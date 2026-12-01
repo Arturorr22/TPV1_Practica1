@@ -31,6 +31,7 @@ class InfoBar : public GameObject {
         static constexpr int ZERO_DIGIT = 0;
         static constexpr int NO_POINTS = 0;
         static constexpr int DECIMAL_BASE = 10;
+        static constexpr float ORIGIN = 0.0f;
 
         // Punteros a la textura de la flecha y de los dígitos
         Texture* arrowTexture;

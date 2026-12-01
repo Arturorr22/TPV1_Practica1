@@ -22,6 +22,12 @@ class PauseState : public GameState {
     // Atributos privados de PauseState
     private:
 
+        static constexpr float CONTINUE_BUTTON_Y_FACTOR = 1.0f / 4.0f;
+        static constexpr float SAVE_BUTTON_Y_FACTOR = 7.0f / 20.0f;
+        static constexpr float LOAD_BUTTON_Y_FACTOR = 9.0f / 20.0f;
+        static constexpr float RETURN_BUTTON_Y_FACTOR = 11.0f / 20.0f;
+        static constexpr float QUIT_BUTTON_Y_FACTOR = 13.0f / 20.0f;
+
         // Texturas de los botones
         Texture* continueGameButtonTexture;
         Texture* saveGameButtonTexture;

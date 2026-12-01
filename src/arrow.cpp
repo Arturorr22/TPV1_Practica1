@@ -59,8 +59,8 @@ void Arrow::loadObject(std::istream& savedGameFile, const int lineNumber) {
 	// Leemos los datos propios de la flecha
 	int balloons;
 
-	if (!(savedGameFile >> balloons) || MobileObject::getSpeed().getX() <= 0 
-		|| MobileObject::getSpeed().getY() != 0 || balloons < 0) {
+	if (!(savedGameFile >> balloons) || MobileObject::getSpeed().getX() <= MIN_SPEED
+		|| MobileObject::getSpeed().getY() != HORIZONTAL_SPEED || balloons < MIN_BALLOON_COUNT) {
 		throw FileFormatError("saved.txt", lineNumber, "Formato inválido de la flecha.");
 	}
 

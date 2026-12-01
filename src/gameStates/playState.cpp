@@ -26,7 +26,7 @@ PlayState::PlayState(Game* game, Texture* bowTexture, Texture* arrowsTexture,
 	, mustLoadNextLevel(false)
 {
 	// Leemos el nivel 1 y lo inicializamos
-	levelToLoad = 1;
+	levelToLoad = INITIAL_LEVEL_NUMBER;
 	const std::string levelFileName = std::string(LEVEL_ROOT) + std::to_string(levelToLoad) + ".txt";
 	loadGame(getLevelFile(levelFileName), levelFileName);
 	++levelToLoad;
@@ -181,7 +181,7 @@ PlayState::createArrow(const Rectangle& bowRect) {
 
 	// Creamos una flecha y la añadimos a la lista de objetos de la escena
 	// Antes de incorporarla a la lista, hacemos que el puntero lastArrow apunte a ella
-	lastArrow = new Arrow(this, Rectangle({0,
+	lastArrow = new Arrow(this, Rectangle({Game::WINDOW_ORIGIN,
 		bowRect.getTopLeftCorner().getY() + (float)(Game::WINDOW_HEIGHT / ARROW_OFFSET_DIV) },
 		Game::WINDOW_WIDTH / ARROW_WIDTH_DIV, Game::WINDOW_HEIGHT / ARROW_HEIGHT_DIV),
 		arrowsTexture, Vector2D(ARROW_SPEED, Arrow::HORIZONTAL_SPEED), Arrow::NO_BALLOONS);
@@ -231,12 +231,15 @@ PlayState::decreasePoints() {
 // Implementación del método createReward de PlayState
 void
 PlayState::createReward(const Rectangle& rect) {
-	if (std::uniform_int_distribution<int>(0, 2)(generator) == 1) {
-		Rectangle rewardRect({rect.getTopLeftCorner().getX() + rect.getWidth() / 4, 
+	if (std::uniform_int_distribution<int>(MIN_REWARD_RANDOM_VALUE,
+		MAX_REWARD_RANDOM_VALUE)(generator) == REWARD_RANDOM_TRIGGER) {
+		Rectangle rewardRect({rect.getTopLeftCorner().getX() +
+			rect.getWidth() / REWARD_POSITION_DIVISOR,
 			rect.getTopLeftCorner().getY() + rect.getHeight()}, rewardsTexture->getFrameWidth(), 
 			rewardsTexture->getFrameHeight());
 		addObject(new Reward(this, rewardRect, rewardsTexture, 
-			std::uniform_int_distribution<int>(0, 2)(generator)));
+			std::uniform_int_distribution<int>(MIN_REWARD_RANDOM_VALUE,
+				MAX_REWARD_RANDOM_VALUE)(generator)));
 	}
 }
 
@@ -340,8 +343,9 @@ PlayState::addObject(SceneObject* obj) {
 // Crea el arco y lo añade a la lista de objetos de la escena
 void
 PlayState::createBow(const int arrows) {
-	bow = new Bow(this, Rectangle({0,
-		(float)(Game::WINDOW_HEIGHT / 2 - Game::WINDOW_HEIGHT / BOW_HEIGHT_DIV) },
+	bow = new Bow(this, Rectangle({Game::WINDOW_ORIGIN,
+		(float)(Game::WINDOW_HEIGHT / Game::WINDOW_CENTER_DIVISOR -
+			Game::WINDOW_HEIGHT / BOW_HEIGHT_DIV) },
 		Game::WINDOW_WIDTH / BOW_WIDTH_DIV, Game::WINDOW_HEIGHT / BOW_HEIGHT_DIV), bowTexture, arrows, false);
 	addObject(bow);
 	addEventListener(bow);
@@ -380,8 +384,10 @@ PlayState::createButterflies() {
 	for (int i = 0; i < numButterflies; ++i) {
 
 		// Posición aleatoria con la mariposa completa dentro de la ventana
-		float posX = std::uniform_real_distribution<float>(0.0f, Game::WINDOW_WIDTH - width)(generator);
-		float posY = std::uniform_real_distribution<float>(0.0f, Game::WINDOW_HEIGHT - height)(generator);
+		float posX = std::uniform_real_distribution<float>(Game::WINDOW_ORIGIN,
+			Game::WINDOW_WIDTH - width)(generator);
+		float posY = std::uniform_real_distribution<float>(Game::WINDOW_ORIGIN,
+			Game::WINDOW_HEIGHT - height)(generator);
 
 		// La dirección inicial la elige la propia mariposa
 		addObject(new Butterfly(this, Rectangle({posX, posY}, width, height),
@@ -406,7 +412,7 @@ PlayState::update(const float delta) {
 			if (bow->getArrows() == Bow::NO_ARROWS && *it == lastArrow) {
 				
 				// Fin de juego
-				game->endGame(levelToLoad - 1, playerPoints);
+				game->endGame(levelToLoad - LEVEL_NUMBER_OFFSET, playerPoints);
 			}
 
 			// Borramos el objeto de la lista
@@ -423,7 +429,7 @@ PlayState::update(const float delta) {
 	if (numButterflies == MIN_BUTTERFLIES) {
 		
 		// Fin de juego
-		game->endGame(levelToLoad - 1, playerPoints);
+		game->endGame(levelToLoad - LEVEL_NUMBER_OFFSET, playerPoints);
 
 	}
 
@@ -469,7 +475,7 @@ PlayState::loadGame(std::ifstream file, const std::string& fileName)
 {
 	// Asignamos unos valores por defecto a los atributos de PlayState por si el archivo
 	// no los modifica
-	Game::Color backgroundColor = {135, 135, 10};
+	Game::Color backgroundColor = Game::DEFAULT_BACKGROUND_COLOR;
 	int arrows = DEFAULT_ARROWS;
 	baldelay = DEFAULT_BALDELAY;
 	balPoints = DEFAULT_BALPOINTS;
@@ -535,7 +541,7 @@ PlayState::loadNextLevel()
 	catch (FileNotFoundError) {
 		
 		// Fin del juego
-		game->endGame(levelToLoad - 1, playerPoints);
+		game->endGame(levelToLoad - LEVEL_NUMBER_OFFSET, playerPoints);
 
 	}
 }
@@ -548,7 +554,7 @@ PlayState::saveGame() {
 	std::ofstream savedFile("saved.txt");
 
 	// Guardamos el nivel, los puntos del jugador y las mariposas
-	savedFile << (levelToLoad - 1) << " " << playerPoints << " " <<
+	savedFile << (levelToLoad - LEVEL_NUMBER_OFFSET) << " " << playerPoints << " " <<
 		numButterflies << "\n";
 
 	// Guardamos cada objeto en el archivo
@@ -566,8 +572,8 @@ PlayState::loadSavedGame() {
 	std::ifstream savedFile("saved.txt");
 	if (!savedFile.is_open()) throw FileNotFoundError("saved.txt");
 
-	if (!(savedFile >> levelToLoad) || levelToLoad < 1) {
-		throw FileFormatError("saved.txt", 0, "Formato erroneo del nivel");
+	if (!(savedFile >> levelToLoad) || levelToLoad < MIN_SAVED_LEVEL) {
+		throw FileFormatError("saved.txt", FIRST_SAVED_METADATA_LINE, "Formato erroneo del nivel");
 	}
 
 	// Leemos los datos del nivel en el que el jugador se encontraba cuando guardo
@@ -576,8 +582,10 @@ PlayState::loadSavedGame() {
 	++levelToLoad;
 
 	// Actualizamos los datos en base a la carga de la partida
-	if (!(savedFile >> playerPoints >> numButterflies) || playerPoints < 0 || numButterflies <= 0) {
-		throw FileFormatError("saved.txt", 0, "Formato erroneo de los puntos del jugador y de las mariposas");
+	if (!(savedFile >> playerPoints >> numButterflies) || playerPoints < MIN_SAVED_POINTS ||
+		numButterflies <= MIN_SAVED_BUTTERFLIES) {
+		throw FileFormatError("saved.txt", FIRST_SAVED_METADATA_LINE,
+			"Formato erroneo de los puntos del jugador y de las mariposas");
 	};
 
 	// Eliminamos todos los objetos de la escena
@@ -603,7 +611,7 @@ PlayState::loadSavedGame() {
 		else if (c == 'f') obj = new Butterfly(this, Rectangle(), butterfliesTexture,
 			Vector2D(), Butterfly::INITIAL_DIRECTION_CHANGE_TIME,
 			Butterfly::INITIAL_ANIMATION_FRAME, false, generator);
-		else if (c == 'R') obj = new Reward(this, Rectangle(), rewardsTexture, 0);
+		else if (c == 'R') obj = new Reward(this, Rectangle(), rewardsTexture, Reward::LEVEL_REWARD);
 		else throw FileFormatError("saved.txt", lineNumber, "Incoherencia en formato.");
 		obj->loadObject(savedFile, lineNumber);
 		addObject(obj);

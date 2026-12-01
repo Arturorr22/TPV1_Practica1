@@ -21,6 +21,17 @@ class EndState : public GameState {
     // Atributos privados de EndState
     private: 
 
+        static constexpr float POINTS_DIGIT_COUNT = 3.0f;
+        static constexpr int PRECEDING_DIGIT_COUNT = 2;
+        static constexpr float HORIZONTAL_GAP_DIVISOR = 40.0f;
+        static constexpr float LABEL_Y_FACTOR = 13.0f / 20.0f;
+        static constexpr float POINTS_Y_GAP_DIVISOR = 30.0f;
+        static constexpr float RETURN_BUTTON_Y_FACTOR = 11.0f / 20.0f;
+        static constexpr float QUIT_BUTTON_Y_FACTOR = 13.0f / 20.0f;
+        static constexpr int FIRST_DIGIT_ROW = 0;
+        static constexpr int ZERO_POINTS = 0;
+        static constexpr int DECIMAL_BASE = 10;
+
         // Texturas de los botones
         Texture* returnToMenuButtonTexture;
         Texture* quitGameButtonTexture;

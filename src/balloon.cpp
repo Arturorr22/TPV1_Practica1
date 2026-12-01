@@ -56,7 +56,8 @@ void Balloon::saveObject(std::ostream& savedFile) const {
     MobileObject::saveObject(savedFile);
 
     // Añadimos los atributos propios del globo
-    savedFile << std::format("{} {} {}", color, exploded ? 1 : 0, animationFrame) << "\n";
+    savedFile << std::format("{} {} {}", color, exploded ? EXPLODED_FLAG : NOT_EXPLODED_FLAG,
+        animationFrame) << "\n";
 }
 
 // Implementación del método loadObject de la clase Balloon
@@ -72,13 +73,13 @@ void Balloon::loadObject(std::istream& savedGameFile, const int lineNumber) {
         MobileObject::getSpeed().getX() != ZERO_SPEED ||
         MobileObject::getSpeed().getY() >= ZERO_SPEED ||
         colorIndex < FIRST_COLOR_INDEX || colorIndex > MAX_COLOR_INDEX ||
-        (explodedFlag != 0 && explodedFlag != 1) ||
+        (explodedFlag != NOT_EXPLODED_FLAG && explodedFlag != EXPLODED_FLAG) ||
         animationFrame < FIRST_ANIMATION_FRAME || animationFrame >= EXPLOSION_FRAMES) {
         throw FileFormatError("saved.txt", lineNumber, "Formato inválido del globo.");
     }
 
     // Devolvemos el globo
     color = colorIndex;
-    exploded = (explodedFlag == 1 ? true : false);
+    exploded = (explodedFlag == EXPLODED_FLAG);
     this->animationFrame = animationFrame;
 } 

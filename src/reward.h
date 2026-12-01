@@ -8,6 +8,8 @@ class Reward : public SceneObject {
     // Métodos públicos de Reward
     public:
 
+        static constexpr int LEVEL_REWARD = 0;
+
         // Constructor de Reward
         Reward(PlayState* playState, const Rectangle& rect, Texture* texture,
             const int rewardType);
@@ -28,10 +30,13 @@ class Reward : public SceneObject {
     
         // Velocidad de movimiento vertical de la recompensa
         static constexpr float REWARD_SPEED = 0.15f; 
+        static constexpr float ZERO_SPEED = 0.0f;
+        static constexpr int INITIAL_ANIMATION_FRAME = 0;
+        static constexpr int ANIMATION_FRAME_COUNT = 8;
 
         // Enumerado para el tipo de recompensa
         enum Type {
-            level = 0,
+            level = LEVEL_REWARD,
             arrows
         };
         Type rewardType;

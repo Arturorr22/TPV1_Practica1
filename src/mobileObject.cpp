@@ -15,7 +15,8 @@ MobileObject::MobileObject(PlayState* playState, const Rectangle& rect, Texture*
 // Implementación del método update de la clase MobileObject
 bool MobileObject::update(const float delta) {
     SceneObject::moveRect(speed * delta);
-    if ((SceneObject::getRect().getTopLeftCorner().getY() + SceneObject::getRect().getHeight()) < 0 || 
+    if ((SceneObject::getRect().getTopLeftCorner().getY() +
+        SceneObject::getRect().getHeight()) < MIN_POSITION ||
         SceneObject::getRect().getTopLeftCorner().getX() > Game::WINDOW_WIDTH) {
             return false;
     }

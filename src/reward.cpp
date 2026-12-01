@@ -10,9 +10,9 @@
 Reward::Reward(PlayState* playState, const Rectangle& rect, 
     Texture* texture, const int rewardType)
     : SceneObject(playState, rect, texture)
-    , rewardType((rewardType == 0 ? Type::level : Type::arrows)) 
+    , rewardType((rewardType == LEVEL_REWARD ? Type::level : Type::arrows))
     , mustBeDestroyed(false)
-    , animationFrame(0)
+    , animationFrame(INITIAL_ANIMATION_FRAME)
 {
 }
 
@@ -24,7 +24,7 @@ bool Reward::update(const float delta) {
         return false;
     }
 
-    SceneObject::moveRect(Vector2D(0.0f, REWARD_SPEED * delta));
+    SceneObject::moveRect(Vector2D(ZERO_SPEED, REWARD_SPEED * delta));
     ++animationFrame;
     return true;  
 
@@ -33,7 +33,8 @@ bool Reward::update(const float delta) {
 // Implementación del método render de la clase Reward
 void Reward::render() const {
     if (SceneObject:: getTexture() != nullptr) {
-        SceneObject:: getTexture()->renderFrame(SceneObject::getRect().to_sdl(), rewardType, animationFrame % 8);
+        SceneObject:: getTexture()->renderFrame(SceneObject::getRect().to_sdl(), rewardType,
+            animationFrame % ANIMATION_FRAME_COUNT);
     }
 }
 

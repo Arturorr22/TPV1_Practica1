@@ -63,7 +63,7 @@ bool Butterfly::update(const float delta) {
 	// Se mueve, rebota si intenta salirse de la ventana y avanza su animación
 	SceneObject::moveRect(MobileObject::getSpeed() * delta);
 	bounceOffBorders();
-	animationFrame = (animationFrame + 1) % FLIGHT_FRAMES;
+	animationFrame = (animationFrame + NEXT_ANIMATION_FRAME) % FLIGHT_FRAMES;
 	return true;
 }
 
@@ -78,7 +78,7 @@ void Butterfly::saveObject(std::ostream& savedFile) const {
 
     // Añadimos los atributos propios de la mariposa
     savedFile << std::format("{} {} {}", timeSinceDirectionChange, 
-		animationFrame, dead ? 1 : 0) << "\n";
+		animationFrame, dead ? DEAD_FLAG : NOT_DEAD_FLAG) << "\n";
 }
 
 // Implementación del método loadObject de la clase Butterfly
@@ -95,14 +95,14 @@ void Butterfly::loadObject(std::istream& savedGameFile, const int lineNumber) {
 	if (!(savedGameFile >> directionChangeTimer >> animationFrame >> deadFlag) ||
 		directionChangeTimer < MIN_DIRECTION_CHANGE_TIME
 		|| animationFrame < INITIAL_ANIMATION_FRAME || animationFrame >= FLIGHT_FRAMES
-		|| (deadFlag != 0 && deadFlag != 1)) {
+		|| (deadFlag != NOT_DEAD_FLAG && deadFlag != DEAD_FLAG)) {
 		throw FileFormatError("saved.txt", lineNumber, "Formato inválido de la mariposa.");
 	}
 	
 	// Modificamos los datos propios de la mariposa
     timeSinceDirectionChange = directionChangeTimer;
 	this->animationFrame = animationFrame;
-	dead = (deadFlag == 1 ? true : false); 
+	dead = (deadFlag == DEAD_FLAG);
 }
 
 // Implementación del método randomizeDirection de la clase Butterfly
@@ -120,12 +120,12 @@ void Butterfly::bounceOffBorders() {
 	float speedY = MobileObject::getSpeed().getY();
 
 	// Solo invertimos la componente que apunta hacia fuera de la ventana
-	if ((corner.getX() < 0 && speedX < ZERO_SPEED) ||
+	if ((corner.getX() < MIN_BORDER_POSITION && speedX < ZERO_SPEED) ||
 		(corner.getX() + SceneObject::getRect().getWidth() > Game::WINDOW_WIDTH &&
 			speedX > ZERO_SPEED))
 		speedX = -speedX;
 
-	if ((corner.getY() < 0 && speedY < ZERO_SPEED) ||
+	if ((corner.getY() < MIN_BORDER_POSITION && speedY < ZERO_SPEED) ||
 		(corner.getY() + SceneObject::getRect().getHeight() > Game::WINDOW_HEIGHT &&
 			speedY > ZERO_SPEED))
 		speedY = -speedY;

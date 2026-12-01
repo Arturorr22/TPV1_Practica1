@@ -37,6 +37,9 @@ class SceneObject : public GameObject {
 
     private:
 
+        static constexpr float MIN_POSITION = 0.0f;
+        static constexpr float MIN_DIMENSION = 0.0f;
+
         // Dimensiones y posición del objeto en escena representados por un rectángulo
         Rectangle rect;
 

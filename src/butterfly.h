@@ -53,6 +53,10 @@ class Butterfly : public MobileObject {
 		static constexpr float TWO_PI = 2.0f * std::numbers::pi_v<float>;
 		static constexpr float MIN_DIRECTION_ANGLE = 0.0f;
 		static constexpr float ZERO_SPEED = 0.0f;
+		static constexpr float MIN_BORDER_POSITION = 0.0f;
+		static constexpr int NEXT_ANIMATION_FRAME = 1;
+		static constexpr int NOT_DEAD_FLAG = 0;
+		static constexpr int DEAD_FLAG = 1;
 
 		// Número de frames de la animación de vuelo (columnas de butterfly.png)
 		static constexpr int FLIGHT_FRAMES = 10;

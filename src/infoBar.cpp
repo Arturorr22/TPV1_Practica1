@@ -18,18 +18,18 @@ void InfoBar::render() const {
         
         // Creamos un rectángulo arrowsRect que se usará para representar todas las flechas
         // de la InfoBar
-        Rectangle arrowsRect({0, 0},
+        Rectangle arrowsRect({ORIGIN, ORIGIN},
             Game::WINDOW_WIDTH / SIZE_DIVISOR, Game::WINDOW_HEIGHT / SIZE_DIVISOR);
         for (int i = 0; i < arrows; ++i) {
             arrowTexture->render(arrowsRect.to_sdl());
             arrowsRect.move(Vector2D((float)(Game::WINDOW_WIDTH / SIZE_DIVISOR),
-                0.0f));
+                ORIGIN));
         }
 
         // Creamos un rectángulo digitsRect que se usará para representar la puntuación
         // del jugador
         Rectangle digitsRect({Game::WINDOW_WIDTH - Game::WINDOW_WIDTH / SIZE_DIVISOR,
-            0.0f},
+            ORIGIN},
             Game::WINDOW_WIDTH / SIZE_DIVISOR, Game::WINDOW_HEIGHT / SIZE_DIVISOR);
 
         // En base a la textura de los dígitos y los puntos del jugador, representamos
@@ -43,7 +43,7 @@ void InfoBar::render() const {
                 int digit = aux % DECIMAL_BASE;
                 digitsTexture->renderFrame(digitsRect.to_sdl(), DIGIT_ROW, digit);
                 digitsRect.move(Vector2D(-(float)(Game::WINDOW_WIDTH / SIZE_DIVISOR),
-                    0.0f));
+                    ORIGIN));
                 aux /= DECIMAL_BASE;
             }
         }

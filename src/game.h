@@ -49,6 +49,9 @@ class Game : private GameStateMachine {
 		// Tamaño real de la ventana
 		static constexpr int WINDOW_WIDTH = 800;
 		static constexpr int WINDOW_HEIGHT = 600;
+		static constexpr int WINDOW_CENTER_DIVISOR = 2;
+		static constexpr float WINDOW_ORIGIN = 0.0f;
+		static constexpr Color DEFAULT_BACKGROUND_COLOR = {135, 135, 10};
 
 		// Constructor y destructor de Game
 		Game();
@@ -93,6 +96,32 @@ class Game : private GameStateMachine {
 		// Rutas y título
 		static constexpr const char* WINDOW_TITLE = "Bow & Arrow 1.0";
 		static constexpr const char* IMAGE_ROOT = "../assets/images/";
+		static constexpr Uint8 OPAQUE_ALPHA = 255;
+		static constexpr Uint32 WINDOW_FLAGS = 0;
+
+		struct TextureSpec {
+			const char* name;
+			int nrows;
+			int ncols;
+		};
+
+		inline static constexpr std::array<TextureSpec, NUM_TEXTURES> TEXTURE_SPECS{{
+			{"balloons.png", 7, 6},
+			{"arrow.png", 1, 1},
+			{"bow.png", 1, 2},
+			{"digits.png", 1, 10},
+			{"butterfly.png", 4, 10},
+			{"menuBackground.png", 1, 1},
+			{"nuevaPartida.png", 1, 1},
+			{"cargarPartida.png", 1, 1},
+			{"salir.png", 1, 1},
+			{"continuar.png", 1, 1},
+			{"guardarPartida.png", 1, 1},
+			{"volverAlMenu.png", 1, 1},
+			{"nivel.png", 1, 1},
+			{"puntuacion.png", 1, 1},
+			{"rewards.png", 10, 8}
+		}};
 
 		// Obtiene una textura por su nombre
 		Texture* getTexture(TextureName name) const;

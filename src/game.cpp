@@ -9,41 +9,15 @@
 #include "gameStates/pauseState.h"
 #include "gameStates/endState.h"
 
-// Estructura para especificar las texturas que hay que
-// cargar y el tamaño de su matriz de frames
-struct TextureSpec {
-	const char* name;
-	int nrows;
-	int ncols;
-};
-
 // Implementación del constructor de la clase Game
 Game::Game()
 	: exit(false)
 {
-	constexpr std::array<TextureSpec, 15> textureList {
-		TextureSpec{"balloons.png", 7, 6},
-		{"arrow.png", 1, 1},
-		{"bow.png", 1, 2},
-		{"digits.png", 1, 10},
-		{"butterfly.png", 4, 10},
-		{"menuBackground.png", 1, 1},
-		{"nuevaPartida.png", 1, 1},
-		{"cargarPartida.png", 1, 1},
-		{"salir.png", 1, 1},
-		{"continuar.png", 1, 1},
-		{"guardarPartida.png", 1, 1},
-		{"volverAlMenu.png", 1, 1},
-		{"nivel.png", 1, 1},
-		{"puntuacion.png", 1, 1},
-		{"rewards.png", 10, 8}
-	};
-
 	// Carga SDL y crea la ventana con su renderizador
 	if (!SDL_Init(SDL_INIT_VIDEO))
 		throw SDLError("SDL_Init");
 
-	if (!SDL_CreateWindowAndRenderer(WINDOW_TITLE, WINDOW_WIDTH, WINDOW_HEIGHT, 0,
+	if (!SDL_CreateWindowAndRenderer(WINDOW_TITLE, WINDOW_WIDTH, WINDOW_HEIGHT, WINDOW_FLAGS,
 		&window, &renderer))
 		throw SDLError("SDL_CreateWindowAndRenderer");
 
@@ -53,7 +27,7 @@ Game::Game()
 		std::string imgRoot = IMAGE_ROOT;
 		
 		for (size_t i = 0; i < textures.size(); i++) {
-			auto [name, nrows, ncols] = textureList[i];
+			auto [name, nrows, ncols] = TEXTURE_SPECS[i];
 			textures[i] = new Texture(renderer, (imgRoot + name).c_str(), nrows, ncols);
 		}
 
@@ -135,7 +109,7 @@ Game::render() const {
 
 	// Coloreamos el fondo del juego
 	SDL_SetRenderDrawColor(renderer, backgroundColor.r, backgroundColor.g,
-		backgroundColor.b, 255);
+		backgroundColor.b, OPAQUE_ALPHA);
 
 	// Limpiamos la pantalla
 	SDL_RenderClear(renderer);

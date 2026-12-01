@@ -33,9 +33,10 @@ void SceneObject::loadObject(std::istream& savedGameFile, const int lineNumber) 
     float positionX, positionY, width, height;
 
     // Comprobamos que la lectura de los datos sea correcta y que estos sean válidos 
-    if (!(savedGameFile >> positionX >> positionY >> width >> height) || positionX + width < 0 
-        || positionX > Game::WINDOW_WIDTH || positionY + height < 0 
-        || positionY > Game::WINDOW_HEIGHT || width <= 0 || height <= 0) {
+    if (!(savedGameFile >> positionX >> positionY >> width >> height) ||
+        positionX + width < MIN_POSITION || positionX > Game::WINDOW_WIDTH ||
+        positionY + height < MIN_POSITION || positionY > Game::WINDOW_HEIGHT ||
+        width <= MIN_DIMENSION || height <= MIN_DIMENSION) {
         throw FileFormatError("saved.txt", lineNumber, "Formato inválido del rectángulo.");
     }
 

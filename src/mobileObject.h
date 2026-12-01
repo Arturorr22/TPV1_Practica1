@@ -30,6 +30,8 @@ class MobileObject : public SceneObject {
 
     private:
 
+        static constexpr float MIN_POSITION = 0.0f;
+
         // Velocidad del objeto móvil
         Vector2D<> speed;
 };

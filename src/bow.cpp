@@ -59,7 +59,8 @@ bool Bow::update(const float delta) {
         SceneObject::getRect().getTopLeftCorner().getY() + SceneObject::getRect().getHeight() + BOW_SPEED * delta <= Game::WINDOW_HEIGHT) {
         SceneObject::moveRect(Vector2D(NO_HORIZONTAL_SPEED, BOW_SPEED * delta));
     }
-    else if (bowDir == dir::up && SceneObject::getRect().getTopLeftCorner().getY() - BOW_SPEED * delta > 0) {
+    else if (bowDir == dir::up && SceneObject::getRect().getTopLeftCorner().getY() -
+        BOW_SPEED * delta > MIN_VERTICAL_POSITION) {
         SceneObject::moveRect(Vector2D(NO_HORIZONTAL_SPEED, -BOW_SPEED * delta));
     }
     
@@ -80,7 +81,7 @@ int Bow::getArrows() const {
 
 // Implementación del método increaseArrows de la clase Bow
 void Bow::increaseArrows() {
-    numArrows += 3;
+    numArrows += ARROWS_PER_REWARD;
 }
 
 // Implementación de la sobreesctritura del método saveObject
@@ -91,7 +92,7 @@ void Bow::saveObject(std::ostream& savedFile) const {
     SceneObject::saveObject(savedFile);
 
     // Incluimos el número de flechas y el estado de carga del arco
-    savedFile << numArrows << " " << (loaded ? 1 : 0) << "\n";
+    savedFile << numArrows << " " << (loaded ? LOADED_FLAG : NOT_LOADED_FLAG) << "\n";
 }
 
 // Implementación de la sobreescritura del método loadObject
@@ -105,11 +106,11 @@ void Bow::loadObject(std::istream& savedGameFile, const int lineNumber) {
 
     // Comprobamos que la lectura de los datos sea correcta y que estos sean válidos 
     if (!(savedGameFile >> arrowCount >> loadedFlag)|| arrowCount < NO_ARROWS
-        || (loadedFlag != 0 && loadedFlag != 1)) {
+        || (loadedFlag != NOT_LOADED_FLAG && loadedFlag != LOADED_FLAG)) {
         throw FileFormatError("saved.txt", lineNumber, "Formato inválido del arco.");
     }
 
     // Modificamos los valores restantes del arco
     numArrows = arrowCount;
-    loaded = (loadedFlag == 1 ? true : false);
+    loaded = (loadedFlag == LOADED_FLAG);
 }

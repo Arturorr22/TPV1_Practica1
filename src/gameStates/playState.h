@@ -71,6 +71,16 @@ class PlayState: public GameState {
         static constexpr int FIRST_LEVEL_LINE = 0;
         static constexpr int FIRST_SAVED_OBJECT_LINE = 1;
         static constexpr int NO_MAX_VALUE = 0;
+        static constexpr int INITIAL_LEVEL_NUMBER = 1;
+        static constexpr int LEVEL_NUMBER_OFFSET = 1;
+        static constexpr int MIN_REWARD_RANDOM_VALUE = 0;
+        static constexpr int MAX_REWARD_RANDOM_VALUE = 2;
+        static constexpr int REWARD_RANDOM_TRIGGER = 1;
+        static constexpr int REWARD_POSITION_DIVISOR = 4;
+        static constexpr int FIRST_SAVED_METADATA_LINE = 0;
+        static constexpr int MIN_SAVED_LEVEL = 1;
+        static constexpr int MIN_SAVED_POINTS = 0;
+        static constexpr int MIN_SAVED_BUTTERFLIES = 0;
 
         // static constexpr int SINGLE_FRAME_COUNT = 1;
         // static constexpr int BALLOON_TEXTURE_ROWS = 7;

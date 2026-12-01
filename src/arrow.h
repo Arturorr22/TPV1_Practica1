@@ -38,6 +38,8 @@ class Arrow : public MobileObject {
 		static constexpr float TIP_Y_FACTOR = 1.0f / 3.0f;
 		static constexpr float TIP_WIDTH_FACTOR = 1.0f / 4.0f;
 		static constexpr float TIP_HEIGHT_FACTOR = 1.0f / 2.0f;
+		static constexpr int MIN_BALLOON_COUNT = 0;
+		static constexpr float MIN_SPEED = 0.0f;
 
 		// Calcula el rectángulo de la punta a partir de la posición actual de la flecha
 		Rectangle getArrowHeadRect() const;

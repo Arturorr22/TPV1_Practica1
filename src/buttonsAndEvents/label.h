@@ -13,9 +13,11 @@ class Label : public GameObject {
     // Atributos públicos de Label
     public:
     
+        static constexpr int DEFAULT_FRAME_INDEX = 0;
+
         // Contructor de Label
         Label(GameState* gameState, const Rectangle& rect, Texture* texture,
-            int frameRow = 0, int frameColumn = 0);
+            int frameRow = DEFAULT_FRAME_INDEX, int frameColumn = DEFAULT_FRAME_INDEX);
 
         // Método update de Label
         bool update(const float delta) override;

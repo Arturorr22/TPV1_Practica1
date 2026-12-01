@@ -36,6 +36,8 @@ class Balloon : public MobileObject {
 
         // Número de frames de la animación de explosión del globo
         static constexpr int EXPLOSION_FRAMES = 6;
+        static constexpr int NOT_EXPLODED_FLAG = 0;
+        static constexpr int EXPLODED_FLAG = 1;
 
         // Color del globo que se corresponde con el índice de
         // la fila en la textura
