@@ -9,8 +9,8 @@
 #include "game.h"
 #include "gameStates/gameState.h"
 
-FileDialog::FileDialog(GameState* game, std::string basePath)
-  : GameObject(game)
+FileDialog::FileDialog(GameState* gameState, std::string basePath)
+  : GameObject(gameState)
   , lastPath(basePath)
 {
 }
@@ -28,7 +28,7 @@ FileDialog::saveFile(Callback cb)
 
 	SDL_ShowSaveFileDialog(&dialogCallback,
 	                       this,
-	                       game->getGame()->getWindow(),
+	                       gameState->getGame()->getWindow(),
 	                       filters.data(),
 	                       filters.size(),
 	                       lastPath.empty() ? nullptr : lastPath.c_str());
@@ -41,7 +41,7 @@ FileDialog::openFile(Callback cb)
 
 	SDL_ShowOpenFileDialog(&dialogCallback,
 	                       this,
-	                       game->getGame()->getWindow(),
+	                       gameState->getGame()->getWindow(),
 	                       filters.data(),
 	                       filters.size(),
 	                       lastPath.empty() ? nullptr : lastPath.c_str(),

@@ -8,6 +8,7 @@
 #include <atomic>
 #include <functional>
 #include <string>
+#include <vector>
 
 #include <SDL3/SDL_dialog.h>
 
@@ -24,7 +25,7 @@ public:
 	/**
 	 * Crea un cuadro de diálogo con una ruta base en la que empezar.
 	 */
-	FileDialog(GameState* game, std::string basePath = "");
+	FileDialog(GameState* gameState, std::string basePath = "");
 
 	/**
 	 * Añade un filtro de búsqueda al cuadro de diálogo.

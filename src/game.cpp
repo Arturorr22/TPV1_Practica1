@@ -188,6 +188,12 @@ Game::returnToMenu() {
 		textures[NEW_GAME_BUTTON], textures[LOAD_GAME_BUTTON], textures[QUIT_GAME_BUTTON]));
 }
 
+// Implementación del método getWindow de Game
+SDL_Window*
+Game::getWindow() {
+	return window;
+}
+
 /*
 #include "texture.h"
 #include "bow.h"

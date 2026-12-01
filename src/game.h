@@ -90,11 +90,14 @@ class Game : private GameStateMachine {
 		// Método para volver al menú principal
 		void returnToMenu();
 
+		// Método que devuelve la referencia a window
+		SDL_Window* getWindow();
+
 	// Atributos privados de Game
 	private:
 
 		// Rutas y título
-		static constexpr const char* WINDOW_TITLE = "Bow & Arrow 1.0";
+		static constexpr const char* WINDOW_TITLE = "Bow & Arrow 3.0";
 		static constexpr const char* IMAGE_ROOT = "../assets/images/";
 		static constexpr Uint8 OPAQUE_ALPHA = 255;
 		static constexpr Uint32 WINDOW_FLAGS = 0;

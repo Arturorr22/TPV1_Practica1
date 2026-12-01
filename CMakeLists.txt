@@ -80,7 +80,7 @@ add_executable(ProyectoSDL
 	src/butterfly.cpp
 	src/gameStates/gameState.cpp
 	src/gameStateMachine.cpp
-	# src/fileDialog.cpp
+	src/fileDialog.cpp
 	src/gameStates/playState.cpp
 	src/gameStates/mainMenuState.cpp
 	src/gameStates/pauseState.cpp

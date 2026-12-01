@@ -38,7 +38,8 @@ void Bow::handleEvent(const SDL_Event& event) {
             loaded = false;
         }
     }
-    else {
+    else if (event.type == SDL_EVENT_KEY_UP && (event.key.key == SDLK_UP 
+        || event.key.key == SDLK_DOWN)) {
         bowDir = dir::none;
     }
 }

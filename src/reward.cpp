@@ -11,8 +11,8 @@ Reward::Reward(PlayState* playState, const Rectangle& rect,
     Texture* texture, const int rewardType)
     : SceneObject(playState, rect, texture)
     , rewardType((rewardType == LEVEL_REWARD ? Type::level : Type::arrows))
-    , mustBeDestroyed(false)
     , animationFrame(INITIAL_ANIMATION_FRAME)
+    , mustBeDestroyed(false)
 {
 }
 
